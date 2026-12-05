@@ -62,7 +62,7 @@ const router = createRouter({
     //不为空则代表获取到了，所以继续访问
     return true
   } else {
-    userStore.clearNickname
+    userStore.clearNickname()
     return { path: '/login' }
   }
 
