@@ -24,7 +24,8 @@
 
 <script setup lang="ts">
 import { http } from '@/utils/request';
-import { reactive, ref } from 'vue';
+import { ElMessage } from 'element-plus';
+import { reactive, watch } from 'vue';
 
 
 const dialogVisible = defineModel<boolean>()
@@ -32,6 +33,10 @@ const form = reactive({
   title: '',
   content: ''
 })
+//获取父组件的方法
+const emit = defineEmits<{
+  saved: []
+}>()
 async function handleSubmit() {
   await http({
     url: '/note', method: 'post', data: {
@@ -40,7 +45,15 @@ async function handleSubmit() {
     }
   })
   dialogVisible.value = false
+  ElMessage.success("添加成功")
+  //通知父组件调用方法
+  emit('saved')
 }
+//弹窗打开就清空form内容
+watch(dialogVisible, () => {
+  form.title='',
+  form.content=''
+})
 
 
 </script>

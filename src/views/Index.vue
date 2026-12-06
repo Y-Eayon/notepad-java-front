@@ -30,6 +30,7 @@
 import { useUserStore } from '../stores/user';
 import router from '../router';
 import { http } from '@/utils/request';
+import { ElMessage } from 'element-plus';
 
 const userStore = useUserStore()
 
@@ -38,6 +39,7 @@ const nickname = userStore.nickname
 async function logout() {
   await http<void>({ url: '/user/logout', method: 'post' })
   userStore.clearNickname()
+  ElMessage.success("退出登录成功")
   router.replace('/login')
 }
 

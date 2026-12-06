@@ -9,11 +9,11 @@
 
 </template>
 <script setup lang="ts">
+import router from '@/router';
 import type { NoteDetail } from '@/types/noteDetail';
-import { onMounted, ref, watch } from 'vue';
+import { ref, watch } from 'vue';
 import { useRoute } from 'vue-router';
 import { http } from '../utils/request';
-import router from '@/router';
 
 
 const route = useRoute()
