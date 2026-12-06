@@ -13,14 +13,16 @@
           <el-table :data="noteList">
             <el-table-column prop="id" label="id" width="80px" />
             <el-table-column prop="name" label="标题" />
-            <el-table-column label="操作" width="180">
+            <el-table-column label="操作" width="220">
               <template #default="{ row }">
+                <el-button size="small" type="warning" @click="openEdit(row)">编辑</el-button>
                 <el-button size="small"
                   @click="$router.push({ name: 'noteDetail', params: { id: row.id } })">查看</el-button>
                 <el-button size="small" type="danger" @click="handleDelete(row.id)">删除</el-button>
               </template>
             </el-table-column>
           </el-table>
+          <NotePutDialog v-model="dialogPutVisible" @saved="getNoteByPage()" :note="currentNote"></NotePutDialog>
           <router-view></router-view>
         </el-col>
       </el-row>
@@ -41,6 +43,7 @@ import { ElMessage, ElMessageBox } from 'element-plus';
 import { onMounted, ref } from 'vue';
 import { http } from '../utils/request';
 import NoteAddDialog from './NoteAddDialog.vue';
+import NotePutDialog from './NotePutDialog.vue';
 
 const pageNum = ref(1)
 const pageSize = ref(10)
@@ -92,7 +95,13 @@ async function handleDelete(id: number) {
   } catch { }
 }
 const dialogVisible = ref(false)
+const dialogPutVisible = ref(false)
+const currentNote = ref<Partial<Note>>({})
 
+function openEdit(row:Partial<Note>) {
+  currentNote.value={ ...row }
+  dialogPutVisible.value = true
+}
 
 
 </script>
